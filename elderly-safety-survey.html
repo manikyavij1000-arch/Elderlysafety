@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elderly Safety Wearables — Market Research Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f2;
+    --paper: #ffffff;
+    --ink: #0f1419;
+    --ink2: #2a3440;
+    --muted: #6b7785;
+    --line: #e5e1da;
+    --primary: #c8553d;
+    --primary-dark: #9c3f2a;
+    --primary-light: #f5e3dd;
+    --warm: #f5b942;
+    --sage: #5a8068;
+    --soft: #faf6ed;
+    --success: #5a8068;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink2);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    font-size: 15px;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(200,85,61,0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(90,128,104,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    position: sticky;
+    top: 20px;
+    background: var(--paper);
+    border-radius: 100px;
+    padding: 12px 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 10;
+    border: 1px solid var(--line);
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--line);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--warm));
+    width: 0%;
+    transition: width 0.4s ease;
+    border-radius: 100px;
+  }
+
+  .progress-text {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px 0 30px;
+  }
+
+  .header h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .header h1 i { font-style: italic; color: var(--primary); font-weight: 400; }
+
+  .header p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .meta-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 8px 20px;
+    background: var(--paper);
+    border-radius: 100px;
+    border: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .meta-row span { display: flex; align-items: center; gap: 6px; }
+  .meta-row .dot { width: 4px; height: 4px; background: var(--line); border-radius: 50%; }
+
+  /* Question card */
+  .q-card {
+    background: var(--paper);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 16px;
+    border: 1px solid var(--line);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .q-card:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 4px 24px rgba(200, 85, 61, 0.08);
+  }
+
+  .q-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--primary);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .q-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .q-help {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .q-required {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-left: 6px;
+  }
+
+  /* Section divider */
+  .section-divider {
+    text-align: center;
+    margin: 40px 0 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--primary);
+    background: var(--paper);
+    padding: 4px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--line);
+    letter-spacing: 0.05em;
+    position: relative;
+    top: -38px;
+  }
+
+  /* Options */
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .option:hover {
+    border-color: var(--primary);
+    background: var(--soft);
+  }
+
+  .option input { display: none; }
+
+  .option-radio {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.15s;
+  }
+
+  .option-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--line);
+    border-radius: 5px;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.15s;
+  }
+
+  .option input:checked + .option-radio {
+    border-color: var(--primary);
+  }
+  .option input:checked + .option-radio::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  .option input:checked + .option-checkbox {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .option input:checked + .option-checkbox::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .option-label {
+    flex: 1;
+    color: var(--ink2);
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+
+  .option-label small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+  }
+
+  /* Price options - special grid */
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .price-option {
+    text-align: center;
+    padding: 20px 16px;
+    background: var(--paper);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+  }
+
+  .price-option input { display: none; }
+
+  .price-option:hover { border-color: var(--primary); }
+  .price-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .price-amount {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-cap {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Text inputs */
+  textarea, input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    transition: border-color 0.15s;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+
+  textarea:focus, input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  textarea::placeholder, input[type="text"]::placeholder { color: var(--muted); }
+
+  /* Scale (rating) */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0 8px;
+  }
+
+  .scale-btn {
+    flex: 1;
+    aspect-ratio: 1;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .scale-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .scale-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 16px;
+    background: var(--ink);
+    color: white;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--warm), var(--sage));
+  }
+
+  .cta-section h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .cta-section p {
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 24px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 14px;
+  }
+
+  .submit-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    letter-spacing: 0.02em;
+  }
+
+  .submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+
+  /* Thank you screen */
+  .thank-you {
+    background: var(--paper);
+    border-radius: 24px;
+    padding: 60px 40px;
+    text-align: center;
+    border: 1px solid var(--line);
+    display: none;
+  }
+
+  .thank-you.shown { display: block; animation: fadeUp 0.6s ease both; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ty-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--success);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .thank-you h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .thank-you p {
+    color: var(--muted);
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* Optional badge */
+  .optional-tag {
+    background: var(--soft);
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 20px 12px; }
+    .q-card { padding: 22px; }
+    .price-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 28px; }
+    .progress-wrap { padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <span class="progress-text" id="progress-label">0% complete</span>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <!-- Form -->
+  <form id="survey">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Safety wearables for <i>elderly</i> in India</h1>
+      <p>A short market research survey to understand needs, awareness, and preferences around safety devices for older adults.</p>
+      <div class="meta-row">
+        <span>3 minutes</span>
+        <span class="dot"></span>
+        <span>17 questions</span>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 1: ABOUT YOU ========== -->
+    <div class="section-divider">
+      <span class="section-label">Part 1 — Background</span>
+    </div>
+
+    <!-- Q1: Name -->
+    <div class="q-card">
+      <div class="q-num">— Question 01</div>
+      <div class="q-title">What is your name?<span class="q-required">Required</span></div>
+      <div class="q-help">For research record-keeping.</div>
+      <input type="text" name="fullname" placeholder="Enter your name" required>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-num">— Question 02</div>
+      <div class="q-title">Which of these describes your situation?<span class="q-required">Required</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="role" value="adult-child"><span class="option-radio"></span><span class="option-label">I have parents or in-laws aged 60+</span></label>
+        <label class="option"><input type="radio" name="role" value="senior-self"><span class="option-radio"></span><span class="option-label">I am 60+ myself</span></label>
+        <label class="option"><input type="radio" name="role" value="caregiver"><span class="option-radio"></span><span class="option-label">I work in elder care or caregiving</span></label>
+        <label class="option"><input type="radio" name="role" value="other"><span class="option-radio"></span><span class="option-label">None of the above — just curious</span></label>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-num">— Question 03</div>
+      <div class="q-title">Your age group<span class="q-required">Required</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="age" value="under-25"><span class="option-radio"></span><span class="option-label">Under 25</span></label>
+        <label class="option"><input type="radio" name="age" value="25-34"><span class="option-radio"></span><span class="option-label">25–34</span></label>
+        <label class="option"><input type="radio" name="age" value="35-44"><span class="option-radio"></span><span class="option-label">35–44</span></label>
+        <label class="option"><input type="radio" name="age" value="45-59"><span class="option-radio"></span><span class="option-label">45–59</span></label>
+        <label class="option"><input type="radio" name="age" value="60+"><span class="option-radio"></span><span class="option-label">60 or above</span></label>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-num">— Question 04</div>
+      <div class="q-title">Where do the elderly people in your family live?<span class="q-required">Required</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="location" value="same-city"><span class="option-radio"></span><span class="option-label">In the same city as me</span></label>
+        <label class="option"><input type="radio" name="location" value="different-city"><span class="option-radio"></span><span class="option-label">In a different Indian city</span></label>
+        <label class="option"><input type="radio" name="location" value="tier2-3"><span class="option-radio"></span><span class="option-label">In a smaller town or village in India</span></label>
+        <label class="option"><input type="radio" name="location" value="abroad-from-india"><span class="option-radio"></span><span class="option-label">I live abroad, they live in India</span></label>
+        <label class="option"><input type="radio" name="location" value="india-from-abroad"><span class="option-radio"></span><span class="option-label">I live in India, they live abroad</span></label>
+        <label class="option"><input type="radio" name="location" value="na"><span class="option-radio"></span><span class="option-label">Not applicable</span></label>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-num">— Question 05</div>
+      <div class="q-title">What is their typical living arrangement?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="living" value="alone"><span class="option-radio"></span><span class="option-label">Alone (or only with their spouse)</span></label>
+        <label class="option"><input type="radio" name="living" value="with-help"><span class="option-radio"></span><span class="option-label">Alone with a domestic helper or caretaker</span></label>
+        <label class="option"><input type="radio" name="living" value="with-family"><span class="option-radio"></span><span class="option-label">With immediate family</span></label>
+        <label class="option"><input type="radio" name="living" value="other-family"><span class="option-radio"></span><span class="option-label">With other relatives</span></label>
+        <label class="option"><input type="radio" name="living" value="prefer-not"><span class="option-radio"></span><span class="option-label">Prefer not to say</span></label>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 2: SAFETY CONCERNS ========== -->
+    <div class="section-divider">
+      <span class="section-label">Part 2 — Safety perceptions</span>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-num">— Question 06</div>
+      <div class="q-title">On a typical day, how often do safety concerns about elderly family members come to mind?<span class="q-required">Required</span></div>
+      <div class="q-help">1 = rarely. 10 = very frequently.</div>
+      <div class="scale-row" id="worry-scale">
+        <button type="button" class="scale-btn" data-val="1">1</button>
+        <button type="button" class="scale-btn" data-val="2">2</button>
+        <button type="button" class="scale-btn" data-val="3">3</button>
+        <button type="button" class="scale-btn" data-val="4">4</button>
+        <button type="button" class="scale-btn" data-val="5">5</button>
+        <button type="button" class="scale-btn" data-val="6">6</button>
+        <button type="button" class="scale-btn" data-val="7">7</button>
+        <button type="button" class="scale-btn" data-val="8">8</button>
+        <button type="button" class="scale-btn" data-val="9">9</button>
+        <button type="button" class="scale-btn" data-val="10">10</button>
+      </div>
+      <div class="scale-labels"><span>Rarely</span><span>Very frequently</span></div>
+      <input type="hidden" name="worry" id="worry-input">
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-num">— Question 07</div>
+      <div class="q-title">Which of these are most relevant to you? <span class="optional-tag">Pick all that apply</span></div>
+      <div class="options">
+        <label class="option"><input type="checkbox" name="concerns" value="fall"><span class="option-checkbox"></span><span class="option-label">Falls or accidents at home</span></label>
+        <label class="option"><input type="checkbox" name="concerns" value="health"><span class="option-checkbox"></span><span class="option-label">Sudden health issues (e.g. cardiac events)</span></label>
+        <label class="option"><input type="checkbox" name="concerns" value="memory"><span class="option-checkbox"></span><span class="option-label">Memory issues or wandering</span></label>
+        <label class="option"><input type="checkbox" name="concerns" value="medication"><span class="option-checkbox"></span><span class="option-label">Missed medications</span></label>
+        <label class="option"><input type="checkbox" name="concerns" value="loneliness"><span class="option-checkbox"></span><span class="option-label">Loneliness or isolation</span></label>
+        <label class="option"><input type="checkbox" name="concerns" value="security"><span class="option-checkbox"></span><span class="option-label">Home security</span></label>
+        <label class="option"><input type="checkbox" name="concerns" value="travel"><span class="option-checkbox"></span><span class="option-label">Travelling alone</span></label>
+        <label class="option"><input type="checkbox" name="concerns" value="none"><span class="option-checkbox"></span><span class="option-label">None of these are concerns</span></label>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 3: CURRENT BEHAVIOR ========== -->
+    <div class="section-divider">
+      <span class="section-label">Part 3 — Current solutions</span>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-num">— Question 08</div>
+      <div class="q-title">What tools or devices do they currently use? <span class="optional-tag">Pick all that apply</span></div>
+      <div class="options">
+        <label class="option"><input type="checkbox" name="current" value="phone"><span class="option-checkbox"></span><span class="option-label">A regular smartphone</span></label>
+        <label class="option"><input type="checkbox" name="current" value="basic-phone"><span class="option-checkbox"></span><span class="option-label">A basic phone with SOS button</span></label>
+        <label class="option"><input type="checkbox" name="current" value="smartwatch"><span class="option-checkbox"></span><span class="option-label">A regular smartwatch</span></label>
+        <label class="option"><input type="checkbox" name="current" value="medical-alert"><span class="option-checkbox"></span><span class="option-label">A medical alert pendant or band</span></label>
+        <label class="option"><input type="checkbox" name="current" value="caretaker"><span class="option-checkbox"></span><span class="option-label">A live-in caretaker or domestic help</span></label>
+        <label class="option"><input type="checkbox" name="current" value="nothing"><span class="option-checkbox"></span><span class="option-label">No specific safety device</span></label>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-num">— Question 09</div>
+      <div class="q-title">Have you previously researched or considered safety wearables for elderly?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="research" value="bought"><span class="option-radio"></span><span class="option-label">Yes — researched and bought one</span></label>
+        <label class="option"><input type="radio" name="research" value="researched"><span class="option-radio"></span><span class="option-label">Yes — researched but did not buy</span></label>
+        <label class="option"><input type="radio" name="research" value="thought"><span class="option-radio"></span><span class="option-label">Thought about it but did not actively research</span></label>
+        <label class="option"><input type="radio" name="research" value="never"><span class="option-radio"></span><span class="option-label">Never considered before this survey</span></label>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-num">— Question 10</div>
+      <div class="q-title">If you researched but didn't buy, what was the main reason?<span class="optional-tag">Optional</span></div>
+      <textarea name="barriers" placeholder="Examples: looked too clinical, too expensive, didn't trust the brand, the elderly person refused to wear it, etc."></textarea>
+    </div>
+
+    <!-- ========== SECTION 4: PRODUCT FIT ========== -->
+    <div class="section-divider">
+      <span class="section-label">Part 4 — Product preferences</span>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <div class="q-num">— Question 11</div>
+      <div class="q-title">Imagine a wearable watch with these features:<span class="q-required">Required</span></div>
+      <div class="q-help" style="background:var(--soft); padding:14px 18px; border-radius:10px; border-left:3px solid var(--primary); color:var(--ink2)">Looks like a regular stylish watch · Detects falls automatically and alerts family · GPS location sharing · One-button SOS · 2-way voice calling · Works in India without monthly subscription.</div>
+      <div style="margin-bottom:8px"><strong>How interested would you be in a product like this?</strong></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="interest" value="extremely"><span class="option-radio"></span><span class="option-label">Extremely interested</span></label>
+        <label class="option"><input type="radio" name="interest" value="very"><span class="option-radio"></span><span class="option-label">Very interested</span></label>
+        <label class="option"><input type="radio" name="interest" value="somewhat"><span class="option-radio"></span><span class="option-label">Somewhat interested — depends on details</span></label>
+        <label class="option"><input type="radio" name="interest" value="maybe"><span class="option-radio"></span><span class="option-label">Not a priority right now</span></label>
+        <label class="option"><input type="radio" name="interest" value="no"><span class="option-radio"></span><span class="option-label">Not interested</span></label>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card">
+      <div class="q-num">— Question 12</div>
+      <div class="q-title">Which features matter most to you? <span class="optional-tag">Pick top 3</span></div>
+      <div class="options" id="features-grp">
+        <label class="option"><input type="checkbox" name="features" value="fall"><span class="option-checkbox"></span><span class="option-label">Automatic fall detection</span></label>
+        <label class="option"><input type="checkbox" name="features" value="sos"><span class="option-checkbox"></span><span class="option-label">One-button SOS</span></label>
+        <label class="option"><input type="checkbox" name="features" value="gps"><span class="option-checkbox"></span><span class="option-label">Live GPS location sharing</span></label>
+        <label class="option"><input type="checkbox" name="features" value="voice"><span class="option-checkbox"></span><span class="option-label">2-way voice call from the watch</span></label>
+        <label class="option"><input type="checkbox" name="features" value="heart"><span class="option-checkbox"></span><span class="option-label">Heart rate monitoring</span></label>
+        <label class="option"><input type="checkbox" name="features" value="meds"><span class="option-checkbox"></span><span class="option-label">Medication reminders</span></label>
+        <label class="option"><input type="checkbox" name="features" value="design"><span class="option-checkbox"></span><span class="option-label">Stylish, regular-watch appearance</span></label>
+        <label class="option"><input type="checkbox" name="features" value="battery"><span class="option-checkbox"></span><span class="option-label">Long battery life (5+ days)</span></label>
+        <label class="option"><input type="checkbox" name="features" value="hindi"><span class="option-checkbox"></span><span class="option-label">App in Hindi or regional languages</span></label>
+        <label class="option"><input type="checkbox" name="features" value="waterproof"><span class="option-checkbox"></span><span class="option-label">Waterproof</span></label>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-card">
+      <div class="q-num">— Question 13</div>
+      <div class="q-title">What price range feels reasonable for this product?<span class="q-required">Required</span></div>
+      <div class="price-grid">
+        <label class="price-option"><input type="radio" name="price" value="under-3k"><div class="price-amount">Under ₹3,000</div><div class="price-cap">Budget</div></label>
+        <label class="price-option"><input type="radio" name="price" value="3k-5k"><div class="price-amount">₹3,000–5,000</div><div class="price-cap">Affordable</div></label>
+        <label class="price-option"><input type="radio" name="price" value="5k-8k"><div class="price-amount">₹5,000–8,000</div><div class="price-cap">Mid-range</div></label>
+        <label class="price-option"><input type="radio" name="price" value="8k-12k"><div class="price-amount">₹8,000–12,000</div><div class="price-cap">Premium</div></label>
+        <label class="price-option"><input type="radio" name="price" value="12k+"><div class="price-amount">Above ₹12,000</div><div class="price-cap">High-end</div></label>
+        <label class="price-option"><input type="radio" name="price" value="depends"><div class="price-amount">Depends</div><div class="price-cap">On reviews</div></label>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-card">
+      <div class="q-num">— Question 14</div>
+      <div class="q-title">In your opinion, would the elderly person actually wear it daily?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="adoption" value="yes-easy"><span class="option-radio"></span><span class="option-label">Yes — they're open to new devices</span></label>
+        <label class="option"><input type="radio" name="adoption" value="convince"><span class="option-radio"></span><span class="option-label">Yes, if it looks like a normal watch</span></label>
+        <label class="option"><input type="radio" name="adoption" value="resistance"><span class="option-radio"></span><span class="option-label">Some resistance — but probably yes</span></label>
+        <label class="option"><input type="radio" name="adoption" value="never"><span class="option-radio"></span><span class="option-label">Unlikely — they avoid technology</span></label>
+        <label class="option"><input type="radio" name="adoption" value="dont-know"><span class="option-radio"></span><span class="option-label">Don't know</span></label>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-card">
+      <div class="q-num">— Question 15</div>
+      <div class="q-title">Who would most likely make the decision to purchase this device?</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="buyer" value="adult-child"><span class="option-radio"></span><span class="option-label">Adult children — gifting it to parents</span></label>
+        <label class="option"><input type="radio" name="buyer" value="elderly-self"><span class="option-radio"></span><span class="option-label">The elderly person, for themselves</span></label>
+        <label class="option"><input type="radio" name="buyer" value="spouse"><span class="option-radio"></span><span class="option-label">Their spouse</span></label>
+        <label class="option"><input type="radio" name="buyer" value="joint"><span class="option-radio"></span><span class="option-label">Family decision together</span></label>
+        <label class="option"><input type="radio" name="buyer" value="dont-know"><span class="option-radio"></span><span class="option-label">Not sure</span></label>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-card">
+      <div class="q-num">— Question 16</div>
+      <div class="q-title">Which factors would most influence your decision to buy? <span class="optional-tag">Pick all that apply</span></div>
+      <div class="options">
+        <label class="option"><input type="checkbox" name="factors" value="reviews"><span class="option-checkbox"></span><span class="option-label">Verified customer reviews</span></label>
+        <label class="option"><input type="checkbox" name="factors" value="brand"><span class="option-checkbox"></span><span class="option-label">Brand reputation and trust</span></label>
+        <label class="option"><input type="checkbox" name="factors" value="price"><span class="option-checkbox"></span><span class="option-label">Price</span></label>
+        <label class="option"><input type="checkbox" name="factors" value="warranty"><span class="option-checkbox"></span><span class="option-label">Warranty and after-sales support</span></label>
+        <label class="option"><input type="checkbox" name="factors" value="recommendation"><span class="option-checkbox"></span><span class="option-label">Recommendation from doctor/family</span></label>
+        <label class="option"><input type="checkbox" name="factors" value="trial"><span class="option-checkbox"></span><span class="option-label">Free trial or money-back guarantee</span></label>
+        <label class="option"><input type="checkbox" name="factors" value="features"><span class="option-checkbox"></span><span class="option-label">Specific features and reliability</span></label>
+        <label class="option"><input type="checkbox" name="factors" value="ease"><span class="option-checkbox"></span><span class="option-label">Ease of use for the elderly</span></label>
+      </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="q-card">
+      <div class="q-num">— Question 17</div>
+      <div class="q-title">Any other thoughts or feedback?<span class="optional-tag">Optional</span></div>
+      <textarea name="feedback" placeholder="Anything else you'd like to share about elderly care, safety devices, or what you wish existed in the market."></textarea>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h3>Thank you for your time.</h3>
+      <p>Your responses help build a clearer picture of what people actually need.</p>
+      <button type="submit" class="submit-btn">Submit response →</button>
+    </div>
+
+  </form>
+
+  <!-- Thank you screen -->
+  <div class="thank-you" id="thanks">
+    <div class="ty-icon">✓</div>
+    <h2>Response recorded.</h2>
+    <p>Thank you for taking the time to share your perspective. Your input is valuable to this research.</p>
+  </div>
+
+</div>
+
+<script>
+  // Worry scale
+  const scale = document.getElementById('worry-scale');
+  scale.addEventListener('click', e => {
+    if (e.target.classList.contains('scale-btn')) {
+      scale.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      document.getElementById('worry-input').value = e.target.dataset.val;
+      updateProgress();
+    }
+  });
+
+  // Limit features to top 3
+  const featuresGrp = document.getElementById('features-grp');
+  featuresGrp.addEventListener('change', () => {
+    const checked = featuresGrp.querySelectorAll('input:checked');
+    if (checked.length > 3) {
+      checked[0].checked = false;
+    }
+  });
+
+  // Progress tracking
+  const form = document.getElementById('survey');
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-label');
+  const totalQuestions = 17;
+
+  function updateProgress() {
+    const namesChecked = new Set();
+    form.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(i => namesChecked.add(i.name));
+    let answered = namesChecked.size;
+    form.querySelectorAll('textarea, input[type=text]').forEach(i => {
+      if (i.value.trim()) answered++;
+    });
+    if (document.getElementById('worry-input').value && !namesChecked.has('worry')) answered++;
+    const pct = Math.min(100, Math.round((answered / totalQuestions) * 100));
+    fill.style.width = pct + '%';
+    label.textContent = pct + '% complete';
+  }
+
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', updateProgress);
+
+  // ============================================
+  // BACKEND CONFIG — Replace this URL with your
+  // Google Apps Script Web App URL (see setup guide)
+  // ============================================
+  const BACKEND_URL = 'Yhttps://script.google.com/macros/s/AKfycbzq19e2ZEAZPi9cW1oW94q8wY1bcQlaLn6ICAoG-mtqH4OgdpEvavdpuaABFM1YMUBl/exec';
+
+  // Submit
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const required = ['role', 'age', 'location', 'interest', 'price'];
+    const missing = required.filter(name => !form.querySelector(`input[name="${name}"]:checked`));
+    if (!document.getElementById('worry-input').value) missing.push('worry');
+    const nameField = form.querySelector('input[name="fullname"]');
+    if (!nameField.value.trim()) missing.push('name');
+
+    if (missing.length > 0) {
+      alert('Please answer all required questions before submitting.');
+      return;
+    }
+
+    // Collect ALL answers into one object
+    const data = {
+      timestamp: new Date().toISOString(),
+      fullname: nameField.value.trim(),
+      role: form.querySelector('input[name="role"]:checked')?.value || '',
+      age: form.querySelector('input[name="age"]:checked')?.value || '',
+      location: form.querySelector('input[name="location"]:checked')?.value || '',
+      living: form.querySelector('input[name="living"]:checked')?.value || '',
+      worry: document.getElementById('worry-input').value,
+      concerns: [...form.querySelectorAll('input[name="concerns"]:checked')].map(i => i.value).join('; '),
+      current: [...form.querySelectorAll('input[name="current"]:checked')].map(i => i.value).join('; '),
+      research: form.querySelector('input[name="research"]:checked')?.value || '',
+      barriers: form.querySelector('textarea[name="barriers"]')?.value.trim() || '',
+      interest: form.querySelector('input[name="interest"]:checked')?.value || '',
+      features: [...form.querySelectorAll('input[name="features"]:checked')].map(i => i.value).join('; '),
+      price: form.querySelector('input[name="price"]:checked')?.value || '',
+      adoption: form.querySelector('input[name="adoption"]:checked')?.value || '',
+      buyer: form.querySelector('input[name="buyer"]:checked')?.value || '',
+      factors: [...form.querySelectorAll('input[name="factors"]:checked')].map(i => i.value).join('; '),
+      feedback: form.querySelector('textarea[name="feedback"]')?.value.trim() || ''
+    };
+
+    // Show submitting state
+    const btn = form.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    // Send to backend (Google Apps Script)
+    try {
+      if (BACKEND_URL && !BACKEND_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
+        await fetch(BACKEND_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+      } else {
+        console.warn('Backend URL not configured. Saving locally only.');
+      }
+    } catch (err) {
+      console.error('Backend error:', err);
+    }
+
+    // Always save a local backup (in case backend fails)
+    try {
+      const existing = JSON.parse(localStorage.getItem('survey_responses') || '[]');
+      existing.push(data);
+      localStorage.setItem('survey_responses', JSON.stringify(existing));
+    } catch (err) {
+      console.error('Local save error:', err);
+    }
+
+    // Show thank you
+    form.style.display = 'none';
+    document.querySelector('.progress-wrap').style.display = 'none';
+    document.getElementById('thanks').classList.add('shown');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
